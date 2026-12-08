@@ -16,11 +16,11 @@
   "license": "MIT",
   "require": {
     "php": "^8.5",
+    "achyutn/filament-log-viewer": "^2.5",
     "barryvdh/laravel-dompdf": "^3.1.2",
     "bavix/laravel-wallet": "^12.1.3",
     "codezero/laravel-unique-translation": "^4.3.1",
     "filament/filament": "^5.12.5",
-    "gboquizosanchez/filament-log-viewer": "^2.4.1",
     "inertiajs/inertia-laravel": "^3.8",
     "kwn/number-to-words": "^2.12.0",
     "laravel/framework": "^13.46.0",
