@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
-use Boquizo\FilamentLogViewer\FilamentLogViewerPlugin;
+use AchyutN\FilamentLogViewer\FilamentLogViewer;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -69,8 +69,7 @@ final class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->databaseTransactions()
-            ->plugin(FilamentLogViewerPlugin::make()->navigationIcon('heroicon-o-document-text')->navigationGroup('System'))
-            ->viteTheme('resources/css/filament/admin/theme.css');
+            ->plugin(FilamentLogViewer::make());
 
     }
 }
