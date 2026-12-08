@@ -41,9 +41,7 @@ final class TenantFeaturesCast implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes): string
     {
-        if ($value === null) {
-            $value = new TenantFeatures;
-        }
+        $value ??= new TenantFeatures;
 
         if (is_array($value)) {
             /**

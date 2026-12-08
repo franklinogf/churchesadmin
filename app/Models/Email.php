@@ -58,7 +58,7 @@ final class Email extends Model implements HasMedia
      */
     public function members(): MorphToMany
     {
-        return $this->morphedByMany(Member::class, 'recipient', 'emailables')
+        return $this->morphedByMany(Member::class, 'recipient', Emailable::class)
             ->using(Emailable::class)
             ->as('emailMessage')
             ->withPivot('status', 'sent_at', 'error_message', 'id')
@@ -72,7 +72,7 @@ final class Email extends Model implements HasMedia
      */
     public function missionaries(): MorphToMany
     {
-        return $this->morphedByMany(Missionary::class, 'recipient', 'emailables')
+        return $this->morphedByMany(Missionary::class, 'recipient', Emailable::class)
             ->using(Emailable::class)
             ->as('emailMessage')
             ->withPivot('status', 'sent_at', 'error_message', 'id')
@@ -86,7 +86,7 @@ final class Email extends Model implements HasMedia
      */
     public function visits(): MorphToMany
     {
-        return $this->morphedByMany(Visit::class, 'recipient', 'emailables')
+        return $this->morphedByMany(Visit::class, 'recipient', Emailable::class)
             ->using(Emailable::class)
             ->as('emailMessage')
             ->withPivot('status', 'sent_at', 'error_message', 'id')

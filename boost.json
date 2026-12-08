@@ -15,13 +15,15 @@
     ],
     "sail": false,
     "skills": [
+        "infer-conventions",
         "laravel-best-practices",
+        "testing-best-practices",
         "wayfinder-development",
-        "pest-testing",
         "inertia-react-development",
         "echo-react-development",
         "echo-development",
         "tailwindcss-development",
+        "filament-development",
         "medialibrary-development",
         "translatable-development"
     ]

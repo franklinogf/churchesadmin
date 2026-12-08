@@ -30,7 +30,8 @@ final class DatabaseSeeder extends Seeder
                 'name' => 'Test Church',
                 'locale' => LanguageCode::ENGLISH->value,
                 'active' => true,
-            ])->createDomain('test');
+                'domain' => 'demo',
+            ]);
         }
 
     }

@@ -19,6 +19,8 @@ use Override;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Stancl\Tenancy\Contracts\SingleDomainTenant;
+use Stancl\Tenancy\Database\Concerns\ConvertsDomainsToLowercase;
+use Stancl\Tenancy\Database\Concerns\EnsuresDomainIsNotOccupied;
 use Stancl\Tenancy\Database\Concerns\HasDatabase;
 use Stancl\Tenancy\Database\Concerns\MaintenanceMode;
 use Stancl\Tenancy\Database\Contracts\TenantWithDatabase;
@@ -41,11 +43,13 @@ use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
  */
 final class Church extends BaseTenant implements HasMedia, SingleDomainTenant, TenantWithDatabase, Wallet, WalletFloat
 {
-    use HasDatabase;
+    use ConvertsDomainsToLowercase;
 
+    use EnsuresDomainIsNotOccupied;
+
+    use HasDatabase;
     /** @use HasFactory<ChurchFactory> */
     use HasFactory;
-
     use HasWalletFloat;
     use HasWallets;
     use InteractsWithMedia;

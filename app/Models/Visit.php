@@ -82,7 +82,7 @@ final class Visit extends Model
      */
     public function emails(): MorphToMany
     {
-        return $this->morphToMany(Email::class, 'recipient', 'emailables')
+        return $this->morphToMany(Email::class, 'recipient', Emailable::class)
             ->using(Emailable::class)
             ->as('message')
             ->withPivot('status', 'sent_at', 'error_message', 'id')

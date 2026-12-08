@@ -203,7 +203,7 @@ final class DashboardController extends Controller
     /**
      * Get the months of the current year up to the current month.
      *
-     * @return Collection<int, non-falsy-string>
+     * @return Collection<int,string> The months of the current year.
      */
     private function months(): Collection
     {

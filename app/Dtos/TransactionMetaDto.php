@@ -21,9 +21,7 @@ final class TransactionMetaDto implements Arrayable, JsonSerializable
         public readonly TransactionMetaType $type,
         public ?int $year = null
     ) {
-        if ($this->year === null) {
-            $this->year = CurrentYear::current()->id;
-        }
+        $this->year ??= CurrentYear::current()->id;
     }
 
     /**

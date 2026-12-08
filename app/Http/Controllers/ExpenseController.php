@@ -37,7 +37,6 @@ final class ExpenseController extends Controller
 
         $expenses = Expense::query()->latest('date')->with([
             'transaction.wallet' => function (Relation $query): void {
-                /** @phpstan-ignore-next-line */
                 $query->withTrashed();
             },
         ])->get();

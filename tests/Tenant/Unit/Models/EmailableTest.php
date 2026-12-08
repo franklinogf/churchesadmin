@@ -3,12 +3,21 @@
 declare(strict_types=1);
 
 use App\Enums\EmailStatus;
+use App\Enums\ModelMorphName;
 use App\Models\Email;
 use App\Models\Emailable;
 use App\Models\Member;
 use App\Models\Missionary;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\MorphPivot;
+use Illuminate\Database\Eloquent\Relations\Relation;
+
+beforeAll(function (): void {
+    Relation::enforceMorphMap([
+            ModelMorphName::MEMBER->value => Member::class,
+            ModelMorphName::MISSIONARY->value => Missionary::class,  
+        ]);
+});
 
 test('to array', function (): void {
     $emailable = Emailable::factory()->create()->fresh();

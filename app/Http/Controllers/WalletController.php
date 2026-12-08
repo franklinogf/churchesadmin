@@ -57,7 +57,6 @@ final class WalletController extends Controller
 
         $wallet->load([
             'transactions.wallet' => function (BelongsTo $belongsTo): void {
-                /** @phpstan-ignore-next-line */
                 $belongsTo->withTrashed();
             },
         ]);

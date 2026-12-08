@@ -36,9 +36,7 @@ final readonly class PdfGeneration
             $column['position'] = isset($column['position']) ? $column['position']->value : PdfGeneratorColumnPosition::LEFT->value;
             $column['type'] = isset($column['type']) ? $column['type']->value : PdfGeneratorColumnType::TEXT->value;
 
-            if (! isset($column['label'])) {
-                $column['label'] = $name;
-            }
+            $column['label'] ??= $name;
 
             return $column;
         });
