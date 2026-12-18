@@ -183,8 +183,8 @@ export default function Create({ walletsOptions, paymentMethods, membersOptions,
                     required
                     label={tPages(($) => $.offerings.create.amount)}
                     value={offering.amount}
-                    onChange={(value) => {
-                      handleUpdateOffering(index, 'amount', value);
+                    onValueChange={(value) => {
+                      handleUpdateOffering(index, 'amount', value ?? '');
                     }}
                     error={errors[`offerings.${index}.amount` as keyof typeof data]}
                   />

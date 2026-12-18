@@ -7,6 +7,19 @@ import CurrencyInput from 'react-currency-input-field';
 
 type CurrencyFieldProps = InputBaseProps & Omit<ComponentProps<typeof CurrencyInput>, 'onFocus' | 'customInput'>;
 
+/**
+ * Pads the raw (unformatted) value with trailing zeros up to `decimalScale` decimals, e.g. `100` => `100.00`.
+ * Returns `undefined` when the field is empty.
+ */
+function padDecimals(formattedValue: string, decimalScale: number): string | undefined {
+  const raw = formattedValue.replace(/[^\d.-]/g, '');
+  if (raw === '' || raw === '-') {
+    return undefined;
+  }
+  const [integer = '0', decimals = ''] = raw.split('.');
+  return `${integer === '' ? '0' : integer}.${decimals.padEnd(decimalScale, '0')}`;
+}
+
 export function CurrencyField({
   required,
   error,
@@ -16,6 +29,8 @@ export function CurrencyField({
   placeholder = '0.00',
   decimalScale = 2,
   allowNegativeValue = false,
+  onBlur,
+  onValueChange,
   ...props
 }: CurrencyFieldProps) {
   const id = useId();
@@ -36,6 +51,14 @@ export function CurrencyField({
           }}
           customInput={InputGroupInput}
           allowNegativeValue={allowNegativeValue}
+          onValueChange={onValueChange}
+          onBlur={(e) => {
+            const padded = padDecimals(e.target.value, decimalScale);
+            if (padded !== undefined) {
+              onValueChange?.(padded, props.name, undefined);
+            }
+            onBlur?.(e);
+          }}
           decimalScale={decimalScale}
           placeholder={placeholder}
           {...props}

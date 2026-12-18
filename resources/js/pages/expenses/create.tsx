@@ -195,7 +195,7 @@ export default function Create({ wallets, memberOptions, expenseTypes, expenseTy
                       label={tPages(($) => $.expenses.create.amount)}
                       value={expense.amount}
                       onValueChange={(value) => {
-                        handleUpdateExpense(index, 'amount', value);
+                        handleUpdateExpense(index, 'amount', value ?? '');
                       }}
                       error={errors[`expenses.${index}.amount` as keyof typeof data]}
                     />
