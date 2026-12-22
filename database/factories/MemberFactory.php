@@ -32,6 +32,7 @@ final class MemberFactory extends Factory
             'gender' => $gender,
             'dob' => fake()->date(),
             'baptism_date' => fake()->optional()->date(),
+            'salvation_date' => fake()->optional()->date(),
             'civil_status' => fake()->randomElement(CivilStatus::values()),
             'active' => true,
         ];

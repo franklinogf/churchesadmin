@@ -14,6 +14,7 @@ it('can create a member with basic data', function (): void {
         'phone' => '+123456789',
         'dob' => '1990-01-01',
         'baptism_date' => '2000-05-15',
+        'salvation_date' => '2001-03-10',
         'gender' => 'male',
         'civil_status' => 'single',
     ];
@@ -29,7 +30,8 @@ it('can create a member with basic data', function (): void {
         ->and($member->email)->toBe('john.doe@example.com')
         ->and($member->phone)->toBe('+123456789')
         ->and($member->dob->toDateString())->toBe('1990-01-01')
-        ->and($member->baptism_date->toDateString())->toBe('2000-05-15');
+        ->and($member->baptism_date->toDateString())->toBe('2000-05-15')
+        ->and($member->salvation_date->toDateString())->toBe('2001-03-10');
 });
 
 it('can create a member without email and phone', function (): void {

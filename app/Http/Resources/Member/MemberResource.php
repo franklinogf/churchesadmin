@@ -37,6 +37,7 @@ final class MemberResource extends JsonResource
             'gender' => $this->gender->value,
             'dob' => $this->dob?->format('Y-m-d'),
             'baptismDate' => $this->baptism_date?->format('Y-m-d'),
+            'salvationDate' => $this->salvation_date?->format('Y-m-d'),
             'civilStatus' => $this->civil_status->value,
             'active' => $this->active,
             'deactivationCodeId' => $this->deactivation_code_id,

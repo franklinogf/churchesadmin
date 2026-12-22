@@ -15,6 +15,7 @@ export interface Member {
   gender: Gender;
   dob: string | null;
   baptismDate: string | null;
+  salvationDate: string | null;
   civilStatus: CivilStatus;
   active: boolean;
   deactivationCodeId: number | null;

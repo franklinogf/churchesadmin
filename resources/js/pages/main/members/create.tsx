@@ -1,4 +1,5 @@
 import MemberController from '@/actions/App/Http/Controllers/MemberController';
+import MemberFormPdfController from '@/actions/App/Http/Controllers/Pdf/MemberFormPdfController';
 import VisitController from '@/actions/App/Http/Controllers/VisitController';
 import VisitFollowUpController from '@/actions/App/Http/Controllers/VisitFollowUpController';
 import type { Option } from '@/components/custom-ui/MultiSelect';
@@ -12,6 +13,7 @@ import { MultiSelectField } from '@/components/forms/inputs/MultiSelectField';
 import { PhoneField } from '@/components/forms/inputs/PhoneField';
 import { SelectField } from '@/components/forms/inputs/SelectField';
 import { PageTitle } from '@/components/PageTitle';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CivilStatus } from '@/enums/CivilStatus';
 import { Gender } from '@/enums/Gender';
@@ -22,6 +24,7 @@ import { type AddressFormData } from '@/types/models/address';
 import type { Tag } from '@/types/models/tag';
 import type { Visit } from '@/types/models/visit';
 import { useForm } from '@inertiajs/react';
+import { PrinterIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +35,7 @@ type CreateForm = {
   phone: string;
   dob: string | null;
   baptism_date: string | null;
+  salvation_date: string | null;
   gender: string;
   civil_status: string;
   skills: Option[];
@@ -57,6 +61,7 @@ export default function Create({ genders, civilStatuses, skills, categories, vis
     phone: visit?.phone || '',
     dob: null,
     baptism_date: null,
+    salvation_date: null,
     gender: Gender.MALE,
     civil_status: CivilStatus.SINGLE,
     skills: [],
@@ -107,6 +112,17 @@ export default function Create({ genders, civilStatuses, skills, categories, vis
   return (
     <AppLayout breadcrumbs={breadcrumbs} title={tPages(($) => $.main.members.create.members)}>
       <PageTitle>{tPages(($) => $.main.members.create.addModel, { model: tPages(($) => $.main.members.create.member) })}</PageTitle>
+      <div className="flex justify-center">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => window.open(MemberFormPdfController().url, '_blank', 'noopener,noreferrer')}
+        >
+          <PrinterIcon />
+          {tPages(($) => $.main.members.create.printBlankForm)}
+        </Button>
+      </div>
       <div className="mt-2 flex items-center justify-center">
         <Form isSubmitting={processing} className="w-full max-w-2xl" onSubmit={handleSubmit}>
           <FieldError error={errors.visit_id} />
@@ -154,6 +170,14 @@ export default function Create({ genders, civilStatuses, skills, categories, vis
             value={data.baptism_date}
             onChange={(value) => setData('baptism_date', value)}
             error={errors.baptism_date}
+          />
+
+          <DateField
+            maxDate="today"
+            label={tPages(($) => $.main.members.create.salvationDate)}
+            value={data.salvation_date}
+            onChange={(value) => setData('salvation_date', value)}
+            error={errors.salvation_date}
           />
 
           <FieldsGrid>

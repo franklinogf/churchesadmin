@@ -25,6 +25,7 @@ final class CreateMemberAction
      * gender:Gender,
      * dob?:string|null,
      * baptism_date?:string|null,
+     * salvation_date?:string|null,
      * civil_status:CivilStatus,
      * skills?:array<int,string>|null|array{},
      * categories?:array<int,string>|null|array{}
@@ -45,12 +46,13 @@ final class CreateMemberAction
                 'gender' => $data['gender'],
                 'dob' => $data['dob'] ?? null,
                 'baptism_date' => $data['baptism_date'] ?? null,
+                'salvation_date' => $data['salvation_date'] ?? null,
                 'civil_status' => $data['civil_status'],
             ]);
 
             // Log member creation with all provided data
             $memberData = $member->only([
-                'name', 'last_name', 'email', 'phone', 'gender', 'dob', 'baptism_date', 'civil_status',
+                'name', 'last_name', 'email', 'phone', 'gender', 'dob', 'baptism_date', 'salvation_date', 'civil_status',
             ]);
             $logger->addChanges([], $memberData);
 

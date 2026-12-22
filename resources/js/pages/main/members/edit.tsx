@@ -37,6 +37,7 @@ type EditForm = {
   phone: string;
   dob: string | null;
   baptism_date: string | null;
+  salvation_date: string | null;
   gender: string;
   civil_status: string;
   skills: Option[];
@@ -65,6 +66,7 @@ export default function Edit({ member, genders, civilStatuses, skills, categorie
     phone: member.phone ?? '',
     dob: member.dob,
     baptism_date: member.baptismDate,
+    salvation_date: member.salvationDate,
     gender: member.gender,
     civil_status: member.civilStatus,
     skills: convertTagsToMultiselectOptions(member.skills),
@@ -125,6 +127,14 @@ export default function Edit({ member, genders, civilStatuses, skills, categorie
               value={data.baptism_date}
               onChange={(value) => setData('baptism_date', value)}
               error={errors.baptism_date}
+            />
+
+            <DateField
+              maxDate="today"
+              label={tPages(($) => $.main.members.edit.salvationDate)}
+              value={data.salvation_date}
+              onChange={(value) => setData('salvation_date', value)}
+              error={errors.salvation_date}
             />
 
             <FieldsGrid>

@@ -19,6 +19,7 @@ it('can update member basic data', function (): void {
         'last_name' => 'Smith',
         'email' => 'jane.smith@example.com',
         'baptism_date' => '2005-06-15',
+        'salvation_date' => '2006-01-20',
     ];
 
     $action = resolve(UpdateMemberAction::class);
@@ -29,7 +30,8 @@ it('can update member basic data', function (): void {
     expect($member->name)->toBe('Jane')
         ->and($member->last_name)->toBe('Smith')
         ->and($member->email)->toBe('jane.smith@example.com')
-        ->and($member->baptism_date->toDateString())->toBe('2005-06-15');
+        ->and($member->baptism_date->toDateString())->toBe('2005-06-15')
+        ->and($member->salvation_date->toDateString())->toBe('2006-01-20');
 });
 
 it('can update member skills', function (): void {

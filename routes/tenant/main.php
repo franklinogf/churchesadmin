@@ -18,6 +18,7 @@ use App\Http\Controllers\Pdf\CalendarEventPdfController;
 use App\Http\Controllers\Pdf\ConfirmationCertificatePdfController;
 use App\Http\Controllers\Pdf\FirstCommunionCertificatePdfController;
 use App\Http\Controllers\Pdf\MarriageCertificatePdfController;
+use App\Http\Controllers\Pdf\MemberFormPdfController;
 use App\Http\Controllers\Pdf\NegativaPdfController;
 use App\Http\Controllers\SendCalendarEventToMembersController;
 use App\Http\Controllers\SkillController;
@@ -105,6 +106,9 @@ Route::get('books/negativa/{negativa}/pdf', NegativaPdfController::class)
 Route::resource('categories', CategoryController::class)
     ->parameter('categories', 'tag')
     ->except(['show', 'create', 'edit']);
+
+Route::get('members/form/pdf', MemberFormPdfController::class)
+    ->name('members.form.pdf');
 
 Route::resource('members', MemberController::class);
 

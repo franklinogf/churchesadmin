@@ -37,6 +37,7 @@ use Override;
  * @property-read Gender $gender
  * @property-read CarbonImmutable|null $dob
  * @property-read CarbonImmutable|null $baptism_date
+ * @property-read CarbonImmutable|null $salvation_date
  * @property-read CivilStatus $civil_status
  * @property-read bool $active
  * @property-read int|null $deactivation_code_id
@@ -199,6 +200,7 @@ final class Member extends Model
             'gender' => Gender::class,
             'dob' => 'immutable_date',
             'baptism_date' => 'immutable_date',
+            'salvation_date' => 'immutable_date',
             'civil_status' => CivilStatus::class,
             // 'name' => AsUcWords::class,
             // 'last_name' => AsUcWords::class,

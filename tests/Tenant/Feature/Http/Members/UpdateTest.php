@@ -50,6 +50,7 @@ describe('if user has permission', function (): void {
                 'gender' => Gender::MALE->value,
                 'dob' => '1990-01-01',
                 'baptism_date' => '2000-06-10',
+                'salvation_date' => '2001-07-11',
                 'civil_status' => CivilStatus::SINGLE->value,
             ])
             ->assertSessionDoesntHaveErrors()
@@ -66,6 +67,7 @@ describe('if user has permission', function (): void {
             ->and($member->gender)->toBe(Gender::MALE)
             ->and($member->dob->format('Y-m-d'))->toBe('1990-01-01')
             ->and($member->baptism_date->format('Y-m-d'))->toBe('2000-06-10')
+            ->and($member->salvation_date->format('Y-m-d'))->toBe('2001-07-11')
             ->and($member->civil_status)->toBe(CivilStatus::SINGLE)
             ->and($member->address)->toBeNull();
     });

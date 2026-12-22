@@ -23,6 +23,7 @@ test('to array', function (): void {
         'gender',
         'dob',
         'baptism_date',
+        'salvation_date',
         'civil_status',
         'active',
         'created_at',
@@ -38,6 +39,7 @@ test('casts are applied correctly', function (): void {
             'gender' => Gender::MALE->value,
             'dob' => '1992-03-15',
             'baptism_date' => '2005-07-20',
+            'salvation_date' => '2006-08-21',
             'civil_status' => CivilStatus::SINGLE->value,
         ])
         ->fresh();
@@ -45,6 +47,7 @@ test('casts are applied correctly', function (): void {
     expect($member->gender)->toBeInstanceOf(Gender::class);
     expect($member->dob)->toBeInstanceOf(CarbonImmutable::class);
     expect($member->baptism_date)->toBeInstanceOf(CarbonImmutable::class);
+    expect($member->salvation_date)->toBeInstanceOf(CarbonImmutable::class);
     expect($member->civil_status)->toBeInstanceOf(CivilStatus::class);
 });
 
